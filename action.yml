@@ -1,0 +1,77 @@
+name: 'Ownlate'
+description: 'Sync translation files with your Ownlate project'
+author: 'Ownlate'
+
+branding:
+  icon: 'globe'
+  color: 'blue'
+
+inputs:
+  # Auth
+  api_key:
+    description: 'Ownlate API key (set api_token_env in ownlate.yml, or pass directly here)'
+    required: false
+
+  # Command selection
+  upload_sources:
+    description: 'Run "ownlate push" to upload source files'
+    default: 'false'
+
+  download_translations:
+    description: 'Run "ownlate pull" to download translated files'
+    default: 'false'
+
+  translate:
+    description: 'Run "ownlate translate" to pre-translate via Translation Memory'
+    default: 'false'
+
+  check_status:
+    description: 'Run "ownlate status" to print translation progress'
+    default: 'false'
+
+  # Command-specific options
+  language:
+    description: 'Single language code for pull/translate (e.g. "fr")'
+    required: false
+
+  min_progress:
+    description: 'Exit with error if any language is below this % (used with check_status)'
+    required: false
+
+  tm_score:
+    description: 'Minimum TM match score 0–100 for translate (default: 100)'
+    required: false
+
+  # Git push after pull
+  push_translations:
+    description: 'Commit and push downloaded translations back to the branch'
+    default: 'false'
+
+  commit_message:
+    description: 'Commit message when push_translations is true'
+    default: 'New Ownlate translations'
+
+  github_user_name:
+    description: 'Git user.name for the translations commit'
+    default: 'Ownlate Bot'
+
+  github_user_email:
+    description: 'Git user.email for the translations commit'
+    default: 'bot@ownlate.com'
+
+  # Arbitrary command escape hatch
+  command:
+    description: 'Run an arbitrary ownlate command (e.g. "project list")'
+    required: false
+
+  command_args:
+    description: 'Extra arguments appended to the command'
+    required: false
+
+outputs:
+  command_output:
+    description: 'Stdout of the last ownlate command'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'

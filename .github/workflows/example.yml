@@ -1,0 +1,54 @@
+name: Translations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'locales/en.json'   # adjust to your source file(s)
+  schedule:
+    - cron: '0 6 * * 1'    # weekly pull on Mondays
+
+jobs:
+  # ----------------------------------------------------------------
+  # Upload sources when the English file changes
+  # ----------------------------------------------------------------
+  push-sources:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ownlate/ownlate-actions@v1
+        with:
+          api_key: ${{ secrets.OWNLATE_API_KEY }}
+          upload_sources: 'true'
+
+  # ----------------------------------------------------------------
+  # Pull translations on schedule and commit them back
+  # ----------------------------------------------------------------
+  pull-translations:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ownlate/ownlate-actions@v1
+        with:
+          api_key: ${{ secrets.OWNLATE_API_KEY }}
+          download_translations: 'true'
+          push_translations: 'true'
+          commit_message: 'chore: update translations from Ownlate'
+
+  # ----------------------------------------------------------------
+  # Block merges if any language is below 80%
+  # ----------------------------------------------------------------
+  check-progress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ownlate/ownlate-actions@v1
+        with:
+          api_key: ${{ secrets.OWNLATE_API_KEY }}
+          check_status: 'true'
+          min_progress: '80'
