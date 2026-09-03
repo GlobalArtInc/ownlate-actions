@@ -1,4 +1,4 @@
-FROM globalartltd/ownlate-cli:1.0.6
+FROM globalartltd/ownlate-cli:1.1.1
 
 RUN apk --no-cache add curl git git-lfs jq gnupg su-exec
 
